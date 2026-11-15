@@ -1,5 +1,5 @@
 import { Activity, Boxes, Cpu, FlaskConical, Lock, Route as RouteIcon, Sparkles } from "lucide-react";
-import { HashRouter, NavLink, Route, Routes } from "react-router-dom";
+import { HashRouter, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Home } from "./pages/Home";
 import { LabPlayer } from "./pages/LabPlayer";
 import { LabsPage } from "./pages/LabsPage";
@@ -14,6 +14,9 @@ import { useWorkspace } from "./state/workspace";
 import { Logo } from "./ui/icons";
 import { ChatWidget } from "./chat/ChatWidget";
 import { Credit } from "./ui/Credit";
+import { LESSONS } from "./content/lessons";
+import { loadProgress } from "./progress";
+import { lessonsDone, nextLesson } from "./ui/resume";
 
 const LINKS = [
   { to: "/path", label: "Path", icon: RouteIcon },
@@ -27,7 +30,10 @@ function Nav() {
   const presenter = useWorkspace((s) => s.presenter);
   const ai = useAiActive();
   const locked = useAi((s) => s.status === "locked");
+  useLocation(); // re-read progress on every navigation, so the family switcher stays current
   if (presenter) return null;
+  const progress = loadProgress();
+  const next = nextLesson(progress);
   return (
     <header className="nav">
       <NavLink to="/" className="brand">
@@ -40,6 +46,13 @@ function Nav() {
           </NavLink>
         ))}
       </nav>
+      <kr-roadmaps
+        current="system"
+        done={lessonsDone(progress)}
+        total={LESSONS.length}
+        resume-href={next ? `#/lesson/${next.lesson}` : undefined}
+        resume-label={next ? `Lesson ${next.lesson}: ${next.title}` : undefined}
+      />
       <span className="grow" />
       <NavLink to="/ai" className={`ai-chip${ai ? " on" : ""}${locked ? " locked" : ""}`} title={locked ? "Your saved AI key is locked: enter your passphrase" : ai ? "AI explanations are on" : "Add an AI key for tailored explanations"}>
         {locked ? <Lock size={14} /> : <Sparkles size={14} />} <span className="nav-label">{locked ? "Unlock AI" : ai ? "AI on" : "Add AI"}</span>

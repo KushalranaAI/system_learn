@@ -159,6 +159,10 @@ export function Home() {
         </div>
         <p className="footnote">All numbers are teaching approximations. Calibrate them on <Link to="/machine">your own machine</Link>.</p>
       </section>
+
+      <section className="family-next">
+        <kr-next-roadmap current="system" />
+      </section>
     </div>
   );
 }

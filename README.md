@@ -7,6 +7,8 @@ Built by **[Kushal Rana](https://kushalranaai.github.io/)** ·
 [Portfolio](https://kushalranaai.github.io/) · [LinkedIn](https://www.linkedin.com/in/kushal-rana) · [X](https://x.com/KushalranaAI) ·
 [Medium](https://kushalrana448.medium.com/) · [YouTube](https://www.youtube.com/@naaku-o2x)
 
+Part of **[Learn in Public](https://kushalranaai.github.io/learn-in-public/)**: seven connected roadmaps from your first class to production AI systems. Every app has a **Roadmaps** button in its top bar that shows the others, and your progress in each.
+
 - 🎛️ **Sandbox**: a free canvas with live traffic, animated request flow, cost and p99 latency. Components include
   load balancers, servers, caches, CDNs, rate limiters, replicated and sharded databases, queues and workers,
   **Kafka topics, consumer groups and saga orchestrators**.
