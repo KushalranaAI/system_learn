@@ -53,6 +53,7 @@ function Nav() {
         resume-href={next ? `#/lesson/${next.lesson}` : undefined}
         resume-label={next ? `Lesson ${next.lesson}: ${next.title}` : undefined}
       />
+      <kr-lantern world="system" />
       <span className="grow" />
       <NavLink to="/ai" className={`ai-chip${ai ? " on" : ""}${locked ? " locked" : ""}`} title={locked ? "Your saved AI key is locked: enter your passphrase" : ai ? "AI explanations are on" : "Add an AI key for tailored explanations"}>
         {locked ? <Lock size={14} /> : <Sparkles size={14} />} <span className="nav-label">{locked ? "Unlock AI" : ai ? "AI on" : "Add AI"}</span>

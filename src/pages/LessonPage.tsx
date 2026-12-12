@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { LESSONS, lessonById, outline } from "../content/lessons";
 import { useChatSource } from "../chat/store";
+import { cuesFromMarkdown } from "../design/world.js";
 import { loadProgress, updateProgress } from "../progress";
 import { Markdown } from "../ui/Markdown";
 import { simsForLesson } from "../sims";
@@ -47,6 +48,11 @@ function LessonView({ id }: { id: string }) {
   const prev = LESSONS[idx - 1];
   const next = LESSONS[idx + 1];
   const moduleTitle = outline().find((m) => m.number === lesson.module)?.title;
+  const recall = cuesFromMarkdown(lesson.body);
+  // The takeaways are the answer to the recall card, so they wait behind it instead of sitting right above it.
+  const cut = lesson.body.search(/^## Key takeaways\b/m);
+  const takeawaysLast = cut >= 0 && !/^## /m.test(lesson.body.slice(cut + 3));
+  const main = takeawaysLast ? lesson.body.slice(0, cut) : lesson.body;
   const toggle = () => {
     updateProgress((p) => (p.lessons[id] = !done));
     setDone(!done);
@@ -70,7 +76,8 @@ function LessonView({ id }: { id: string }) {
         <span className="pill"><Clock size={12} /> {lesson.minutes} min</span>
         {done && <span className="pill good"><Check size={12} /> Completed</span>}
       </div>
-      <Markdown>{lesson.body}</Markdown>
+      <kr-guide className="kr-announce" name="pip" say="Read this one so you can explain it. At the end I'll ask you to tell it back to me, before you see the key points." />
+      <Markdown>{main}</Markdown>
       {simsForLesson(lesson.lesson).map((def) => (
         <section key={def.id} className="embedded-sim">
           <div className="embedded-head">
@@ -85,6 +92,13 @@ function LessonView({ id }: { id: string }) {
           <SimRunner def={def} compact />
         </section>
       ))}
+      <kr-recall world="system" lesson-id={lesson.lesson} title={lesson.title} href={`#/lesson/${lesson.lesson}`} cues={JSON.stringify(recall.cues)} qa={JSON.stringify(recall.qa)} />
+      {takeawaysLast && (
+        <details className="takeaways">
+          <summary>Key takeaways (open after you have tried)</summary>
+          <Markdown>{lesson.body.slice(cut).replace(/^## .*$/m, "")}</Markdown>
+        </details>
+      )}
       <div className="lesson-foot">
         <button className={`btn big ${done ? "done" : "primary"}`} onClick={toggle}>
           <Check size={18} /> {done ? "Completed" : "Mark as complete"}

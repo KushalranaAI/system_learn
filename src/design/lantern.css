@@ -1,0 +1,84 @@
+/* =========================================================================
+   Lantern - the Learn in Public design system: the skin.
+   Loaded LAST in every app, after tokens.css and the app's own stylesheet, so one file gives the
+   shared class names (.btn, .card, .nav, .pill, .eyebrow, .hero ...) the same shape everywhere,
+   whether the app imports base.css or carries its own copy of those rules.
+   Reference copy: design-system/design/lantern.css (`node design-system/sync.mjs`).
+
+   Three ideas, and nothing else:
+   1. Type with a voice: Fraunces for the two top heading levels, Inter for everything you read.
+   2. The lip: anything you can press sits on a 3px ledge and goes down when you press it.
+   3. Amber means memory. Only lanterns, recall cards and the "walked" trail may use --glow.
+   ========================================================================= */
+
+/* ---------- 1. type ---------- */
+h1, h2, .section-title, .brand { font-family: var(--display); }
+h1 { font-weight: 600; letter-spacing: -0.02em; font-variation-settings: "opsz" 144; }
+h2, .section-title { font-weight: 600; letter-spacing: -0.012em; }
+.section-title { font-size: 1.3rem; }
+.brand { font-weight: 650; letter-spacing: -0.01em; font-size: 1.02rem; }
+.hero h1 { font-weight: 600; letter-spacing: -0.03em; }
+.hero h1 em { font-style: italic; background: linear-gradient(100deg, var(--accent-strong) 10%, var(--glow) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.08em; }
+.eyebrow { color: var(--accent-strong); letter-spacing: 0.11em; font-weight: 650; }
+::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
+
+/* ---------- 2. the lip: buttons ---------- */
+.btn { border-radius: var(--r-sm); border-color: var(--line-2); box-shadow: 0 var(--lip) 0 var(--line-2); font-weight: 600; transition: transform 0.08s, box-shadow 0.08s, background 0.15s, border-color 0.15s, color 0.15s; }
+.btn:hover { box-shadow: 0 var(--lip) 0 var(--line-3); }
+.btn:active { transform: translateY(var(--lip)); box-shadow: 0 0 0 var(--line-2); }
+.btn:focus-visible { box-shadow: 0 var(--lip) 0 var(--line-2), var(--ring); border-radius: var(--r-sm); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 var(--lip) 0 var(--accent-deep); }
+.btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); box-shadow: 0 var(--lip) 0 var(--accent-deep); }
+.btn.primary:active { box-shadow: 0 0 0 var(--accent-deep); }
+.btn.primary:focus-visible { box-shadow: 0 var(--lip) 0 var(--accent-deep), var(--ring); }
+.btn.ghost, .btn.ghost:hover, .btn.ghost:active { box-shadow: none; }
+.btn.ghost:active { transform: none; }
+.btn.done { box-shadow: 0 var(--lip) 0 color-mix(in srgb, var(--good) 38%, transparent); }
+.btn.big, .btn.lg { border-radius: var(--r); }
+.btn:disabled, .btn[disabled] { transform: none; box-shadow: none; }
+.icon-btn { border-radius: var(--r-sm); }
+
+/* ---------- surfaces ---------- */
+.card { border-radius: var(--r-lg); box-shadow: 0 2px 0 var(--line); }
+a.card:hover, button.card:hover { box-shadow: 0 2px 0 var(--line-2), var(--shadow); }
+.pill { border-radius: 99px; font-weight: 600; }
+.nav { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom-color: var(--line); }
+.nav nav a { border-radius: var(--r-sm); }
+.nav nav a.active { background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-2), inset 0 -2px 0 var(--accent); }
+.nav nav a.active svg { color: var(--accent-strong); }
+.meter, .bar { background: var(--panel-3); }
+.resume-card { background: linear-gradient(135deg, var(--accent-soft), transparent 60%), var(--panel); border-color: var(--accent-line); border-radius: var(--r-lg); box-shadow: 0 2px 0 var(--accent-line); }
+.resume-card:hover { border-color: var(--accent); }
+.hero-visual { border-radius: 24px; background: radial-gradient(circle at 72% 12%, color-mix(in srgb, var(--world, var(--accent)) 14%, transparent), transparent 58%), var(--bg-2); }
+.hero-dot { fill: var(--accent-strong); }
+.chat-fab { background: var(--accent); color: var(--on-accent); border: 0; box-shadow: 0 var(--lip) 0 var(--accent-deep), 0 10px 26px color-mix(in srgb, var(--accent) 30%, transparent); }
+.chat-fab:hover { box-shadow: 0 var(--lip) 0 var(--accent-deep), 0 14px 32px color-mix(in srgb, var(--accent) 40%, transparent); }
+.chat-fab.open { background: var(--panel-3); color: var(--text); box-shadow: var(--shadow); }
+.how-num { color: var(--accent-strong); }
+input[type="range"]::-webkit-slider-thumb { background: var(--accent); }
+:not(pre) > code { border-radius: 6px; }
+
+/* ---------- 3. the world on a page ---------- */
+/* the map on a home page, the guide above a simulation, the recall card at the end of a lesson */
+kr-world { display: block; margin: 8px 0 36px; }
+kr-recall { display: block; margin: 36px 0 24px; max-width: 760px; }
+kr-guide { display: block; }
+kr-guide.kr-announce { margin: 0 0 22px; max-width: 640px; }
+kr-guide.kr-host { margin: 0 0 12px; }
+.nav kr-lantern { margin-left: -4px; }
+/* a character as a packet on a canvas edge (React Flow edges are SVG) */
+.kr-packet { pointer-events: none; overflow: visible; }
+.kr-packet.bad svg > :not(.krc-eyes) { fill: var(--bad); }
+
+@media (max-width: 640px) {
+  kr-world { margin-bottom: 28px; }
+  kr-recall { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}
+
+/* The lesson's own summary waits behind the recall card: it is the answer, so it is closed by default. */
+details.takeaways { max-width: 760px; margin: 18px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+details.takeaways > summary { cursor: pointer; font-weight: 600; color: var(--text-2, var(--text)); }
+details.takeaways[open] > summary { margin-bottom: 8px; }

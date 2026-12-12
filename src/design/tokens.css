@@ -1,0 +1,151 @@
+/* =========================================================================
+   Lantern - the Learn in Public design system: tokens.
+   The same file ships in every roadmap (see design-system/DESIGN.md). Reference copy:
+   design-system/design/tokens.css; `node design-system/sync.mjs` copies it into each app.
+
+   The picture: a town at night. Surfaces are the night sky, actions are starlight (violet), and
+   one warm colour, lantern amber (--glow), is reserved for the learner's own memory. Anything
+   amber on screen is something you have learned; when it dims, it is time to recall it.
+
+   Night is the default. Day is opt-in through <html data-theme="light">.
+   Tokens first: components use these names and never a raw colour.
+   ========================================================================= */
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/fraunces-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root,
+:root[data-theme="dark"] {
+  /* surfaces: each step is one layer "up" */
+  --bg: #100f24;
+  --bg-2: #151430;
+  --panel: #1b1a3a;
+  --panel-2: #242347;
+  --panel-3: #302e5a;
+  --line: #2b2a52;
+  --line-2: #3d3b6c;
+  --line-3: #55528a;
+
+  /* text */
+  --text: #f1eeff;
+  --text-2: #cbc6e8;
+  --muted: #9a94bf;
+  --faint: #706b98;
+  --prose: #dfdbf4;
+
+  /* action: starlight violet */
+  --accent: #9d8cff;
+  --accent-strong: #b9acff;
+  --accent-deep: #6a58d6;
+  --accent-2: #ffc45c;
+  --accent-soft: #9d8cff1f;
+  --accent-line: #9d8cff55;
+  --on-accent: #14112e;
+
+  /* memory: lantern amber. Only for what the learner has learned. */
+  --glow: #ffb938;
+  --glow-strong: #ffd27a;
+  --glow-deep: #c98412;
+  --glow-soft: #ffb9381f;
+  --glow-line: #ffb93859;
+  --on-glow: #2a1c00;
+
+  /* status: meaning only */
+  --good: #3ddc84;
+  --warm: #f0d14a;
+  --hot: #ff8a4c;
+  --bad: #ff6b6b;
+  --bad-dim: #ff6b6b99;
+  --info: #5cc8ff;
+  --ai: #f78cc0;
+  --ai-text: #ffc4e0;
+
+  /* canvas + code */
+  --wire: #3d3b6c;
+  --wire-live: #6f6ba6;
+  --grid: #22214a;
+  --code-bg: #0c0b1e;
+  --code-text: #dfdbf4;
+
+  /* depth */
+  --shadow: 0 1px 0 #ffffff0a inset, 0 10px 28px #05041466;
+  --shadow-lg: 0 1px 0 #ffffff0d inset, 0 24px 60px #05041499;
+  --ring: 0 0 0 3px #9d8cff59;
+  --scrim: #07061699;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f2e8;
+  --bg-2: #fffdf8;
+  --panel: #fffdf8;
+  --panel-2: #f3ecdf;
+  --panel-3: #e8dfcd;
+  --line: #e7dfcf;
+  --line-2: #d7ccb7;
+  --line-3: #bdb198;
+
+  --text: #211d3f;
+  --text-2: #433e68;
+  --muted: #696486;
+  --faint: #938eab;
+  --prose: #2c2750;
+
+  --accent: #5b45e0;
+  --accent-strong: #4a35c8;
+  --accent-deep: #3a28a6;
+  --accent-2: #c97a00;
+  --accent-soft: #5b45e014;
+  --accent-line: #5b45e047;
+  --on-accent: #ffffff;
+
+  --glow: #f2a516;
+  --glow-strong: #8a5200;
+  --glow-deep: #b97a00;
+  --glow-soft: #f2a51624;
+  --glow-line: #f2a51666;
+  --on-glow: #2a1c00;
+
+  --good: #15803d;
+  --warm: #946200;
+  --hot: #c2410c;
+  --bad: #d92d20;
+  --bad-dim: #d92d2099;
+  --info: #0369a1;
+  --ai: #c0267e;
+  --ai-text: #9d1f68;
+
+  --wire: #cbbfa8;
+  --wire-live: #8f86a8;
+  --grid: #ebe3d3;
+  --code-bg: #15142f; /* code stays dark in both themes: one syntax palette, same look everywhere */
+  --code-text: #dfdbf4;
+
+  --shadow: 0 1px 2px #211d3f0f, 0 8px 22px #211d3f12;
+  --shadow-lg: 0 18px 44px #211d3f26;
+  --ring: 0 0 0 3px #5b45e040;
+  --scrim: #211d3f59;
+  color-scheme: light;
+}
+
+/* shape, rhythm, type: identical in both themes */
+:root {
+  --r-sm: 10px;
+  --r: 14px;
+  --r-lg: 20px;
+  --radius: var(--r);
+  /* the "lip": a 3px ledge under anything you can press, so it reads as a physical key */
+  --lip: 3px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --nav-h: 56px;
+
+  --font: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

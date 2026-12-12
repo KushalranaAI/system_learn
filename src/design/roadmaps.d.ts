@@ -16,7 +16,7 @@ export interface Stage {
   readonly text: string;
 }
 
-export type RoadmapId = "oop" | "python" | "ml" | "llm" | "rag" | "ai" | "system";
+export type RoadmapId = "oop" | "python" | "ml" | "llm" | "rag" | "ai" | "system" | "dataeng" | "backend";
 
 export interface Roadmap {
   readonly id: RoadmapId;
@@ -33,6 +33,12 @@ export interface Roadmap {
   readonly repo: string;
   readonly next: readonly RoadmapId[];
   readonly glyph: string;
+  /** The roadmap's identity colour (tile, world map). Never a status or action colour. */
+  readonly hue: string;
+  /** The character who lives in this roadmap (design/characters.js). */
+  readonly local: string;
+  /** The name of its world. */
+  readonly place: string;
 }
 
 /** What <kr-roadmaps> saves for its app: progress counts, where to resume, and when it was last opened. */
@@ -48,6 +54,7 @@ export declare const FAMILY: Family;
 export declare const STAGES: readonly Stage[];
 export declare const ROADMAPS: readonly Roadmap[];
 export declare function roadmapById(id: string | null | undefined): Roadmap | null;
+export declare function worldOf(id: string | null | undefined): { hue: string; local: string; place: string };
 export declare function roadmapHref(r: Roadmap): string;
 export declare function nextRoadmaps(id: string | null | undefined): Roadmap[];
 export declare function tileSvg(id: RoadmapId | "hub", size?: number): string;

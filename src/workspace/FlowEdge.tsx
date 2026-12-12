@@ -1,6 +1,7 @@
 import { BaseEdge, EdgeLabelRenderer, getBezierPath, type EdgeProps } from "@xyflow/react";
 import { memo } from "react";
 import { fmtRps } from "../engine";
+import { Packet } from "../ui/Packet";
 import { useSim } from "./sim";
 
 /** A wire with animated request dots: more dots = more traffic, red dots = requests dropped at the target. */
@@ -19,9 +20,9 @@ function FlowEdgeImpl(props: EdgeProps) {
     <>
       <BaseEdge id={id} path={path} style={{ stroke, strokeWidth: selected ? 3 : 2 }} interactionWidth={18} />
       {Array.from({ length: dots }, (_, i) => (
-        <circle key={`${i}-${dots}`} r={3.2} className={i < red ? "dot dot-bad" : "dot"}>
+        <Packet key={`${i}-${dots}`} who="hop" bad={i < red} size={18}>
           <animateMotion dur={`${dur}s`} repeatCount="indefinite" begin={`${-((i * dur) / dots).toFixed(2)}s`} path={path} />
-        </circle>
+        </Packet>
       ))}
       {rps > 0.5 && (
         <EdgeLabelRenderer>

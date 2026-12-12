@@ -402,12 +402,14 @@ export function SimGuide({ def, params, metrics, goals }: { def: SimDef<any, any
   return (
     <>
     <AiGuideCard {...ai} />
+    <kr-guide className="kr-host" name="hop" size={84} mood={good ? "happy" : "oops"} tone={good ? "good" : "bad"}>
     <div className={`insight ${good ? "good" : "bad"}`}>
       <p className="insight-scenario">{e.scenario}</p>
       <p className="insight-main">{good ? <CircleCheck size={17} /> : <TriangleAlert size={17} />}<span>{e.outcome}</span></p>
       {!good && e.fix && <p className="insight-row"><Lightbulb size={15} /><span><b>Try</b> {e.fix}</span></p>}
       <p className="insight-row muted"><Scale size={15} /><span><b>Trade-off</b> {e.tradeoff}</span></p>
     </div>
+    </kr-guide>
     </>
   );
 }

@@ -5,7 +5,9 @@ import { LABS } from "../labs";
 import { loadProgress } from "../progress";
 import { SIMS } from "../sims";
 import { KindIcon } from "../ui/icons";
+import { Packet } from "../ui/Packet";
 import { labsInProgress, lessonsDone, nextLesson } from "../ui/resume";
+import type { Place } from "../design/world.js";
 
 /** A tiny animated architecture: the product in one picture. */
 function HeroDiagram() {
@@ -30,9 +32,9 @@ function HeroDiagram() {
           <g key={i}>
             <path d={d} className="hero-wire" />
             {[0, 1, 2].map((k) => (
-              <circle key={k} r="3" className="hero-dot">
+              <Packet key={k} who="hop" size={17}>
                 <animateMotion dur="1.8s" repeatCount="indefinite" begin={`${-k * 0.6 - i * 0.2}s`} path={d} />
-              </circle>
+              </Packet>
             ))}
           </g>
         ))}
@@ -77,6 +79,17 @@ export function Home() {
   const next = nextLesson(progress);
   const started = lessonsDone(progress) > 0 || labsInProgress(progress).length > 0;
   const openLabs = labsInProgress(progress).slice(0, 2);
+  // the world map: one stop per module, lit as its lessons are finished
+  const places: Place[] = modules.map((m) => {
+    const lessons = LESSONS.filter((l) => l.module === m.number);
+    return {
+      id: m.number,
+      title: m.title,
+      href: `#/lesson/${(lessons.find((l) => !progress.lessons[l.lesson]) ?? lessons[0])?.lesson ?? ""}`,
+      done: lessons.filter((l) => progress.lessons[l.lesson]).length,
+      total: Math.max(1, lessons.length),
+    };
+  });
   return (
     <div className="page home">
       <section className="hero">
@@ -101,6 +114,14 @@ export function Home() {
         </div>
         <HeroDiagram />
       </section>
+
+      <kr-world
+        current="system"
+        ref={(el: (HTMLElement & { places: Place[] }) | null) => void (el && (el.places = places))}
+        here={next ? String(next.module) : undefined}
+        resume-href={next ? `#/lesson/${next.lesson}` : undefined}
+        resume-label={next ? `Lesson ${next.lesson}: ${next.title}` : undefined}
+      />
 
       {started && (
         <section className="resume">

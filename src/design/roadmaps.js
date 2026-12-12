@@ -1,8 +1,8 @@
 /* =========================================================================
    Learn in Public - the roadmap family, shared by every app.
 
-   One framework-free ES module, byte-identical in every app. The reference copy lives in the
-   learn-in-public hub repo (src/design/roadmaps.js); change it there and copy it across (FAMILY.md).
+   One framework-free ES module, byte-identical in every app. The reference copy lives in
+   design-system/design/roadmaps.js; change it there and run `node design-system/sync.mjs`.
 
    It holds:
    - FAMILY, STAGES, ROADMAPS: who we are, the recommended journey and every roadmap in it.
@@ -36,7 +36,7 @@ export const STAGES = Object.freeze([
   { id: "systems", n: 4, title: "Design systems", text: "Architecture at scale: the systems around your code and your models." },
 ]);
 
-/* Glyphs drawn on the 32px emerald family tile (stroke and fill use --on-accent). */
+/* Glyphs drawn on the 32px family tile. The tile takes the roadmap's own hue; the glyph is always ink. */
 const GLYPHS = {
   hub: '<path d="M10 19.4V17a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3v-.6" stroke-width="2.4"/><circle cx="10" cy="22" r="2.6" class="f"/><circle cx="22" cy="9.6" r="2.6" class="f"/>',
   oop: '<path d="M16 7.5l7.5 4.2v8.6L16 24.5l-7.5-4.2v-8.6z" stroke-width="2.2"/><path d="M8.5 11.7 16 16l7.5-4.3M16 16v8.5" stroke-width="2.2"/>',
@@ -46,6 +46,23 @@ const GLYPHS = {
   rag: '<circle cx="13.5" cy="13.5" r="5.5"/><path d="m17.6 17.6 4.4 4.4"/><path d="M21 8.5h4.5M23.25 6.25v4.5" stroke-width="2"/>',
   ai: '<path d="M9 22.5 16 9l7 13.5"/><circle cx="16" cy="18.2" r="2.3" class="f"/>',
   system: '<path d="M8 22h4v-6H8zm6 0h4V10h-4zm6 0h4v-9h-4z" class="f"/>',
+  dataeng: '<path d="M7 11h6v10H7zm12 0h6v10h-6z" class="f"/><path d="M13 16h6" stroke-width="2.4"/>',
+  backend: '<path d="M8 12h9m0 0-3.2-3.2M17 12l-3.2 3.2" stroke-width="2.4"/><path d="M24 20h-9m0 0 3.2-3.2M15 20l3.2 3.2" stroke-width="2.4"/>',
+};
+
+/* One hue per roadmap: its identity on the tile and in its world map, never a status or an action colour.
+   `local` is the character who lives there (design/characters.js). */
+const WORLDS = {
+  hub: { hue: "#ffb938", local: "pip", place: "The trailhead" },
+  oop: { hue: "#6fb1f5", local: "boxy", place: "The Workshop" },
+  python: { hue: "#f5a24e", local: "kit", place: "Makers' Row" },
+  ml: { hue: "#a08bf6", local: "dot", place: "The Observatory" },
+  llm: { hue: "#52cdaa", local: "tok", place: "The Library of Tokens" },
+  rag: { hue: "#e0a06c", local: "fetch", place: "The Archive" },
+  ai: { hue: "#f78cc0", local: "relay", place: "The Launch Yard" },
+  system: { hue: "#86cf5c", local: "hop", place: "Packet City" },
+  dataeng: { hue: "#3fc4b3", local: "tick", place: "The QuickBite Kitchen" },
+  backend: { hue: "#ef7f55", local: "req", place: "The Post Office" },
 };
 
 /**
@@ -64,7 +81,7 @@ export const ROADMAPS = Object.freeze([
     stats: ["18 basics lessons", "11 concepts", "5 projects"],
     url: "https://kushalranaai.github.io/OOP-All-In-One/",
     repo: "https://github.com/KushalranaAI/OOP-All-In-One",
-    next: ["python", "system"],
+    next: ["python", "backend"],
   },
   {
     id: "python",
@@ -77,7 +94,7 @@ export const ROADMAPS = Object.freeze([
     stats: ["20 projects", "12 guides", "295 tests"],
     url: null,
     repo: "https://github.com/KushalranaAI/Python-Projects",
-    next: ["ml", "system"],
+    next: ["ml", "backend"],
   },
   {
     id: "ml",
@@ -132,6 +149,19 @@ export const ROADMAPS = Object.freeze([
     next: ["system", "llm"],
   },
   {
+    id: "backend",
+    name: "Backend from First Principles",
+    stage: "systems",
+    level: "Beginner to intermediate",
+    tagline: "What a server really does, one request at a time.",
+    summary: "Follow a single request from the browser to the database and back: HTTP, routing, validation, data, caching, queues, security and deployment, each with an animation you can step through and a tutor.",
+    ready: "You can write a little code in any language. No backend experience needed.",
+    stats: ["28 lessons", "7 parts", "121 animations"],
+    url: "https://kushalranaai.github.io/backend-from-first-principle/",
+    repo: "https://github.com/KushalranaAI/backend-from-first-principle",
+    next: ["system", "dataeng"],
+  },
+  {
     id: "system",
     name: "System Learn",
     stage: "systems",
@@ -142,11 +172,27 @@ export const ROADMAPS = Object.freeze([
     stats: ["288 lessons", "38 labs", "37 simulations"],
     url: "https://kushalranaai.github.io/system_learn/",
     repo: "https://github.com/KushalranaAI/system_learn",
-    next: ["ai", "llm"],
+    next: ["dataeng", "ai"],
   },
-].map((r) => Object.freeze({ ...r, glyph: GLYPHS[r.id] })));
+  {
+    id: "dataeng",
+    name: "Data Engineering Lab",
+    stage: "systems",
+    level: "All levels",
+    tagline: "Data engineering by building the pipeline: wire it, price it, break it, fix it.",
+    summary: "Follow one food order from the app database to a dashboard. Wire Kafka, Flink, Spark, a lake and a warehouse on a canvas, compare the bill across three clouds, write real SQL in the browser, and see each tool's trade-offs.",
+    ready: "You know basic SQL and what a database is. System Learn is a good warm-up for the canvas.",
+    stats: ["15 lessons", "13 components", "12 SQL exercises"],
+    url: "https://kushalranaai.github.io/data-engineering-lab/",
+    repo: "https://github.com/KushalranaAI/data-engineering-lab",
+    next: ["system", "ai"],
+  },
+].map((r) => Object.freeze({ ...r, glyph: GLYPHS[r.id], ...WORLDS[r.id] })));
 
 export const roadmapById = (id) => ROADMAPS.find((r) => r.id === id) ?? null;
+
+/** { hue, local, place } for a roadmap id; the trailhead's for anything else. */
+export const worldOf = (id) => WORLDS[id] ?? WORLDS.hub;
 
 /** Where a roadmap opens: the hosted copy, or its repository when it only runs locally. */
 export const roadmapHref = (r) => r.url ?? r.repo;
@@ -157,7 +203,7 @@ export const nextRoadmaps = (id) => (roadmapById(id)?.next ?? []).map(roadmapByI
 /** The family tile as an SVG string. `id` is a roadmap id or "hub". */
 export function tileSvg(id, size = 28) {
   const glyph = id === "hub" ? GLYPHS.hub : GLYPHS[id] ?? GLYPHS.hub;
-  return `<svg class="tile" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="var(--accent, #10b981)"/><g fill="none" stroke="var(--on-accent, #03130c)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${glyph}</g></svg>`;
+  return `<svg class="tile" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="10" fill="${worldOf(id).hue}"/><g fill="none" stroke="#1c1838" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${glyph}</g></svg>`;
 }
 
 /* ---------- shared progress ---------- */
@@ -197,77 +243,77 @@ const ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 const GRID = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>';
 
 const SHARED_CSS = `
-:host { font: inherit; color: var(--text, #e8ebf2); }
+:host { font: inherit; color: var(--text, #f1eeff); }
 * { box-sizing: border-box; }
-.tile { display: block; flex: none; border-radius: 8px; }
-.tile .f { fill: var(--on-accent, #03130c); stroke: none; }
+.tile { display: block; flex: none; border-radius: 10px; }
+.tile .f { fill: #1c1838; stroke: none; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--ring, 0 0 0 3px #10b98140); }
-.meter { display: block; height: 4px; border-radius: 99px; background: var(--panel-3, #222836); overflow: hidden; }
-.meter > span { display: block; height: 100%; border-radius: 99px; background: var(--accent, #10b981); }
-.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line, #232937); background: var(--panel-2, #1a1f2a); color: var(--muted, #828aa0); font-weight: 600; white-space: nowrap; line-height: 1.6; }
-.pill.accent { color: var(--accent-strong, #34d399); border-color: var(--accent-line, #10b98140); background: var(--accent-soft, #10b9811a); }
-.pill.here { color: var(--text, #e8ebf2); border-color: var(--line-2, #2e3546); }
+a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--ring, 0 0 0 3px #9d8cff55); }
+.meter { display: block; height: 4px; border-radius: 99px; background: var(--panel-3, #2e2c56); overflow: hidden; }
+.meter > span { display: block; height: 100%; border-radius: 99px; background: var(--accent, #9d8cff); }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line, #2c2a52); background: var(--panel-2, #232245); color: var(--muted, #9993bd); font-weight: 600; white-space: nowrap; line-height: 1.6; }
+.pill.accent { color: var(--accent-strong, #b9acff); border-color: var(--accent-line, #9d8cff55); background: var(--accent-soft, #9d8cff1f); }
+.pill.here { color: var(--text, #f1eeff); border-color: var(--line-2, #3b3969); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 `;
 
 const SWITCHER_CSS = `
 :host { display: inline-flex; position: relative; flex: none; }
-.btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: var(--r-sm, 8px); color: var(--muted, #828aa0); font-weight: 500; font-size: 0.9rem; white-space: nowrap; transition: color 0.15s, background 0.15s, box-shadow 0.15s; }
-.btn:hover, .btn[aria-expanded="true"] { color: var(--text, #e8ebf2); background: var(--panel, #141821); }
-.btn[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--line, #232937); }
-.btn[aria-expanded="true"] svg { color: var(--accent-strong, #34d399); }
-.btn:focus-visible { box-shadow: var(--ring, 0 0 0 3px #10b98140); }
+.btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: var(--r-sm, 10px); color: var(--muted, #9993bd); font-weight: 500; font-size: 0.9rem; white-space: nowrap; transition: color 0.15s, background 0.15s, box-shadow 0.15s; }
+.btn:hover, .btn[aria-expanded="true"] { color: var(--text, #f1eeff); background: var(--panel, #1b1a38); }
+.btn[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--line, #2c2a52); }
+.btn[aria-expanded="true"] svg { color: var(--accent-strong, #b9acff); }
+.btn:focus-visible { box-shadow: var(--ring, 0 0 0 3px #9d8cff55); }
 :host([label="none"]) .label { display: none; }
 :host([label="none"]) .btn { padding: 0; width: 34px; justify-content: center; }
 @media (max-width: 720px) { :host(:not([label="always"])) .label { display: none; } :host(:not([label="always"])) .btn { padding: 0; width: 34px; justify-content: center; } }
 
-.panel { position: fixed; inset: auto; margin: 0; padding: 0; width: min(440px, calc(100vw - 24px)); max-height: min(680px, calc(100vh - 76px)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-2, #2e3546) transparent; border: 1px solid var(--line-2, #2e3546); border-radius: var(--r-lg, 16px); background: var(--bg-2, #0f1218); color: var(--text, #e8ebf2); box-shadow: var(--shadow-lg, 0 20px 50px #00000080); z-index: 1000; }
+.panel { position: fixed; inset: auto; margin: 0; padding: 0; width: min(440px, calc(100vw - 24px)); max-height: min(680px, calc(100vh - 76px)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-2, #3b3969) transparent; border: 1px solid var(--line-2, #3b3969); border-radius: var(--r-lg, 20px); background: var(--bg-2, #15142d); color: var(--text, #f1eeff); box-shadow: var(--shadow-lg, 0 20px 50px #00000080); z-index: 1000; }
 .panel:not([popover]) { display: none; }
 .panel:not([popover]).open { display: block; }
 .panel:popover-open { animation: kr-in 0.16s var(--ease, ease-out); }
 @keyframes kr-in { from { opacity: 0; transform: translateY(-4px); } }
-.head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line, #232937); background: var(--panel, #141821); position: sticky; top: 0; z-index: 1; }
+.head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line, #2c2a52); background: var(--panel, #1b1a38); position: sticky; top: 0; z-index: 1; }
 .head a.family { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; border-radius: 8px; }
-.head b { display: block; font-size: 0.95rem; letter-spacing: -0.01em; }
-.head small { display: block; color: var(--muted, #828aa0); font-size: 0.76rem; }
-.head .all { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-strong, #34d399); font-size: 0.8rem; font-weight: 600; white-space: nowrap; border-radius: 6px; }
+.head b { display: block; font-family: var(--display, inherit); font-size: 1.02rem; letter-spacing: -0.01em; }
+.head small { display: block; color: var(--muted, #9993bd); font-size: 0.76rem; }
+.head .all { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-strong, #b9acff); font-size: 0.8rem; font-weight: 600; white-space: nowrap; border-radius: 6px; }
 .head .all:hover { text-decoration: underline; text-underline-offset: 3px; }
-.stage { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 18px 4px; color: var(--muted, #828aa0); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 650; }
-.stage .n { font-family: var(--mono, ui-monospace, monospace); color: var(--faint, #5b6378); }
+.stage { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 18px 4px; color: var(--muted, #9993bd); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 650; }
+.stage .n { font-family: var(--mono, ui-monospace, monospace); color: var(--faint, #6f6a96); }
 ul { list-style: none; margin: 0; padding: 0 8px; }
-.item { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 7px 10px; border-radius: 10px; transition: background 0.15s; }
-a.item:hover { background: var(--panel-2, #1a1f2a); }
-.item.current { background: var(--accent-soft, #10b9811a); box-shadow: inset 0 0 0 1px var(--accent-line, #10b98140); }
+.item { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 7px 10px; border-radius: 12px; transition: background 0.15s; }
+a.item:hover { background: var(--panel-2, #232245); }
+.item.current { background: var(--accent-soft, #9d8cff1f); box-shadow: inset 0 0 0 1px var(--accent-line, #9d8cff55); }
 .item .txt { min-width: 0; }
 .item b { display: block; font-size: 0.88rem; font-weight: 600; }
-.item small { display: block; color: var(--muted, #828aa0); font-size: 0.77rem; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.item .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 0.72rem; color: var(--muted, #828aa0); font-variant-numeric: tabular-nums; }
+.item small { display: block; color: var(--muted, #9993bd); font-size: 0.77rem; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 0.72rem; color: var(--muted, #9993bd); font-variant-numeric: tabular-nums; }
 .item .meta .meter { width: 52px; }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 11px 18px; border-top: 1px solid var(--line, #232937); color: var(--muted, #828aa0); font-size: 0.76rem; }
-.foot a { color: var(--accent-strong, #34d399); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 11px 18px; border-top: 1px solid var(--line, #2c2a52); color: var(--muted, #9993bd); font-size: 0.76rem; }
+.foot a { color: var(--accent-strong, #b9acff); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; }
 `;
 
 const NEXT_CSS = `
 :host { display: block; }
 :host([hidden]) { display: none; }
-h2 { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 6px; color: var(--text, #e8ebf2); }
-.sub { margin: 0 0 14px; color: var(--muted, #828aa0); font-size: 0.88rem; line-height: 1.5; }
-.sub a { color: var(--accent-strong, #34d399); font-weight: 600; }
+h2 { font-family: var(--display, inherit); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 6px; color: var(--text, #f1eeff); }
+.sub { margin: 0 0 14px; color: var(--muted, #9993bd); font-size: 0.88rem; line-height: 1.5; }
+.sub a { color: var(--accent-strong, #b9acff); font-weight: 600; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: var(--r-lg, 16px); background: var(--panel, #141821); border: 1px solid var(--line, #232937); color: var(--text, #e8ebf2); transition: border-color 0.2s, transform 0.2s var(--ease, ease), box-shadow 0.2s; min-width: 0; }
-.card:hover { border-color: var(--line-2, #2e3546); transform: translateY(-2px); box-shadow: var(--shadow, 0 8px 24px #00000059); }
-.card.primary { border-color: var(--accent-line, #10b98140); background: linear-gradient(135deg, var(--accent-soft, #10b9811a), transparent 60%), var(--panel, #141821); }
-.card.primary:hover { border-color: var(--accent, #10b981); }
+.card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: var(--r-lg, 20px); background: var(--panel, #1b1a38); border: 1px solid var(--line, #2c2a52); color: var(--text, #f1eeff); transition: border-color 0.2s, transform 0.2s var(--ease, ease), box-shadow 0.2s; min-width: 0; }
+.card:hover { border-color: var(--line-2, #3b3969); transform: translateY(-2px); box-shadow: var(--shadow, 0 8px 24px #00000059); }
+.card.primary { border-color: var(--accent-line, #9d8cff55); background: linear-gradient(135deg, var(--accent-soft, #9d8cff1f), transparent 60%), var(--panel, #1b1a38); }
+.card.primary:hover { border-color: var(--accent, #9d8cff); }
 @media (min-width: 760px) { .grid.has-more .card.primary { grid-column: span 2; } }
 .top { display: flex; align-items: center; gap: 12px; }
-.eyebrow { display: block; color: var(--accent-strong, #34d399); text-transform: uppercase; font-size: 0.66rem; letter-spacing: 0.12em; font-weight: 650; }
-.card:not(.primary) .eyebrow { color: var(--muted, #828aa0); }
+.eyebrow { display: block; color: var(--accent-strong, #b9acff); text-transform: uppercase; font-size: 0.66rem; letter-spacing: 0.12em; font-weight: 650; }
+.card:not(.primary) .eyebrow { color: var(--muted, #9993bd); }
 h3 { margin: 2px 0 0; font-size: 1.02rem; font-weight: 650; letter-spacing: -0.01em; }
-.tag { margin: 4px 0 0; color: var(--text-2, #b9c0cf); font-size: 0.88rem; line-height: 1.5; flex: 1; }
+.tag { margin: 4px 0 0; color: var(--text-2, #c8c3e6); font-size: 0.88rem; line-height: 1.5; flex: 1; }
 .stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.go { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--accent-strong, #34d399); font-size: 0.82rem; font-weight: 600; }
-.prog { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--muted, #828aa0); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+.go { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--accent-strong, #b9acff); font-size: 0.82rem; font-weight: 600; }
+.prog { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--muted, #9993bd); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
 .prog .meter { flex: 1; }
 :host([compact]) .card { padding: 14px 16px; }
 :host([compact]) .tag { display: none; }

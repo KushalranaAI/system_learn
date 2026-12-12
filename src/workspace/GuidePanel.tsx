@@ -75,7 +75,7 @@ function CoachCard() {
       )}
       {step && (
         <>
-          <span className="tag">Next step</span>
+          <span className="coach-who"><kr-character name="hop" mood="think" size={34} /><span className="tag">Hop's next step</span></span>
           <h3>{step.title}</h3>
           <p>{step.why}</p>
           {step.how && <p className="coach-how"><Hand size={14} /> {step.how}</p>}
