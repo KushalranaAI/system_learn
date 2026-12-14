@@ -300,5 +300,10 @@ export function Sandbox() {
     </div>
   );
 
-  return <Workspace left={left} leftLabel="scenarios" tour />;
+  return (
+    <>
+      <kr-desktop-only what="The sandbox" back-href="#/path" back-label="Back to the path" />
+      <Workspace left={left} leftLabel="scenarios" tour />
+    </>
+  );
 }

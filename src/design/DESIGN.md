@@ -15,6 +15,7 @@ Everything else follows from that picture. See it live: open `design-system/inde
 | Ending a lesson | Explain it back in your own words, say how sure you are, then see the key points and grade yourself. That lights the lantern. | `<kr-recall>` |
 | Any day after | The lantern in the top bar shows how many lanterns have dimmed. One tap opens a short relight session (6 at most). | `<kr-lantern>` |
 | Inside a simulation | The roadmap's local character reads the result to you and points at what to change. | `<kr-guide class="kr-host">` |
+| A canvas on a phone | A note from Pip that this part needs a laptop or desktop, with a way back and a way to carry on. | `<kr-desktop-only>` |
 | On a canvas | The dots moving along the wires are the local character. A dropped request is a red one. | `characterInner(name, { mini: true })` |
 
 ## The cast

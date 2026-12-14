@@ -29,6 +29,15 @@ Read `DESIGN.md` (next to this file) first. The worked example is `system_learn_
 7. **Canvas edges.** Where dots travel along wires (`<circle>` with `<animateMotion>`), draw the local character instead. Copy `system_learn_app/src/ui/Packet.tsx` and use `<Packet who="LOCAL" bad={...} size={18}>` with the `<animateMotion>` as its child. Node sizes must not change.
 8. **Verify.** Run the app's own typecheck, tests and build. Then load the built app and look at the home page, a lesson, a simulation and (if any) the canvas, in night and day.
 
+## Small screens
+
+Every roadmap must be usable on a phone (360 px wide) and a tablet (768 px), because people read lessons on the go.
+
+- **The page never scrolls sideways.** Wide things (tables, code, diagrams, charts) scroll inside their own box.
+- **Lessons and simulations are responsive.** Columns stack: controls first, then the result. The top bar fits on one row (icons, a scrolling row, or a menu). Tap targets are at least 40 px and body text at least 15 px.
+- **Sections that truly need a wide screen say so.** A canvas you drag things on, or three panes side by side, cannot work at 390 px. Mount `<kr-desktop-only what="The sandbox" back-href="LINK_TO_LESSONS">` inside that page's component. Below 900 px it opens a dialog (laptop or desktop recommended, a way back, and "Show it anyway"); above that it does nothing. Use it only for those sections, never for a lesson or a simulation.
+- **Measure, do not guess.** `node design-system/tools/audit.mjs --out=<folder> <url> ...` loads each page at 390 and 768 px in headless Chrome, prints what overflows, and saves screenshots. `--height=2400` shows more of a long page, `--eval="js"` runs a click first (open a menu, switch a tab), `--widths=360,390,768,1024` adds sizes. Look at the screenshots too: a page can fit and still be unusable.
+
 ## IDs and locals
 
 | App folder | `ID` | `LOCAL` |

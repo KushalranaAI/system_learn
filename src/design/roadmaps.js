@@ -266,6 +266,7 @@ const SWITCHER_CSS = `
 .btn:focus-visible { box-shadow: var(--ring, 0 0 0 3px #9d8cff55); }
 :host([label="none"]) .label { display: none; }
 :host([label="none"]) .btn { padding: 0; width: 34px; justify-content: center; }
+@media (pointer: coarse) { .btn { height: 40px; min-width: 40px; } :host([label="none"]) .btn { width: 40px; } }
 @media (max-width: 720px) { :host(:not([label="always"])) .label { display: none; } :host(:not([label="always"])) .btn { padding: 0; width: 34px; justify-content: center; } }
 
 .panel { position: fixed; inset: auto; margin: 0; padding: 0; width: min(440px, calc(100vw - 24px)); max-height: min(680px, calc(100vh - 76px)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-2, #3b3969) transparent; border: 1px solid var(--line-2, #3b3969); border-radius: var(--r-lg, 20px); background: var(--bg-2, #15142d); color: var(--text, #f1eeff); box-shadow: var(--shadow-lg, 0 20px 50px #00000080); z-index: 1000; }

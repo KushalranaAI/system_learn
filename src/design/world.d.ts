@@ -57,6 +57,8 @@ declare module "react" {
       /** The review lantern for the top bar. With `href` it only links to the app's own review page and shows `due`. */
       "kr-lantern": KrBase & { world?: RoadmapId; due?: number | string; href?: string; label?: "none" };
       "kr-character": KrBase & { name?: CharacterName; mood?: Mood; size?: number | string };
+      /** Marks a section that needs a wide screen. Below `min` px (default 900) it opens a dialog saying so. */
+      "kr-desktop-only": KrBase & { what?: string; min?: number | string; "back-href"?: string; "back-label"?: string };
     }
   }
 }

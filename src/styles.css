@@ -858,7 +858,11 @@ details.privacy summary { color: var(--text-2); }
   .hero { grid-template-columns: 1fr; gap: 32px; }
   .simrunner, .simrunner.compact, .simstep { grid-template-columns: minmax(0, 1fr); }
   .sim-controls { position: static; }
-  .simstep > .lab-side { max-height: 50vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .simstep { display: flex; flex-direction: column; overflow-y: auto; }
+  .simstep > .lab-side { display: contents; }
+  .simstep .side-scroll, .simstep-main { flex: none; overflow: visible; }
+  .simstep-main { order: 1; padding: 16px; }
+  .simstep .side-foot { order: 2; position: sticky; bottom: 0; z-index: 3; padding-right: 76px; }
   .ws, .ws.no-left, .ws.no-right { grid-template-columns: minmax(0, 1fr); }
   .ws .ws-right { position: absolute; z-index: 15; top: 0; bottom: 0; right: 0; width: min(var(--right-w, 330px), 92vw); box-shadow: var(--shadow-lg); }
   .resizer.right { display: none; }
@@ -877,9 +881,9 @@ details.privacy summary { color: var(--text-2); }
   .module-head { grid-template-columns: 36px 1fr auto 18px; gap: 10px; padding: 12px; }
   .lessons li > a, .lessons li > div { grid-template-columns: 20px 1fr; }
   .lesson-meta { grid-column: 2; }
-  .nav { gap: 10px; padding: 0 10px; }
+  .nav { gap: 2px; padding: 0 6px; }
+  .brand { min-width: 32px; min-height: 40px; justify-content: center; }
   .brand span { display: none; }
-  .nav nav a { padding: 7px 9px; }
   .ai-chip .nav-label { display: none; }
   .rail { width: 60px; }
   .hero-metrics { display: none; }
@@ -1011,3 +1015,67 @@ details.privacy summary { color: var(--text-2); }
 
 /* phones: when the top bar is still too full, the section links scroll sideways instead of pushing the tools on the right off screen */
 @media (max-width: 640px) { .nav nav { min-width: 0; overflow-x: auto; scrollbar-width: none; } }
+
+/* ---------- small screens (design/INTEGRATION.md, "Small screens"): things to tap are 40px, wide things scroll in their own box ---------- */
+@media (max-width: 900px) {
+  .nav nav a { min-width: 40px; height: 40px; padding: 0 10px; justify-content: center; }
+  .ai-chip { min-width: 40px; min-height: 40px; justify-content: center; }
+  kr-roadmaps::part(button) { width: 40px; height: 40px; }
+  kr-lantern::part(button) { min-width: 40px; height: 40px; justify-content: center; }
+  .btn, .segmented button, select, input[type="number"], input:not([type]), input[type="text"], input[type="password"] { min-height: 40px; }
+  .icon-btn, .icon-btn.sm, .chat-send { width: 40px; height: 40px; }
+  .chat-input textarea { min-height: 40px; }
+  .pill.link { padding: 10px 12px; }
+  details.takeaways > summary, .prose summary { padding: 9px 0; margin: -9px 0; }
+  details.more summary { padding: 10px 0; margin: -6px 0; }
+  .crumbs { margin-bottom: 8px; }
+  .crumbs a { min-height: 40px; }
+  .switch-row { min-height: 40px; align-items: center; }
+  input[type="range"] { height: 40px; }
+  input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -9px; }
+  input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; }
+  .step-pill { width: 40px; height: 40px; font-size: 0.85rem; }
+  .step-pill + .step-pill { margin-left: 8px; }
+  .step-pill + .step-pill::before { width: 8px; }
+  .steps { flex-wrap: wrap; row-gap: 6px; }
+  /* the credit strip grows so its links can be tapped, and the chat button moves up to sit clear of it */
+  .credit { height: 40px; }
+  .credit-links a { width: 34px; height: 40px; }
+  .credit-text a { display: inline-block; line-height: 40px; }
+  .chat-fab { bottom: 48px; }
+  .chat { bottom: 104px; height: min(600px, calc(100dvh - 172px)); }
+  /* a wide table scrolls inside itself instead of pushing the lesson sideways */
+  .prose { overflow-wrap: break-word; }
+  .prose table, .chat-msg.assistant table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
+  .side-scroll > .hint { display: block; }
+  /* the API table becomes one card per endpoint: method and status on a row, the path under them */
+  .api-table, .api-table tbody { display: block; }
+  .api-table thead { display: none; }
+  .api-table tr { display: grid; grid-template-columns: 1fr 1fr 40px; gap: 8px; padding: 10px; }
+  .api-table tr + tr { border-top: 1px solid var(--line); }
+  .api-table td, .api-table td:first-child, .api-table tr + tr td { padding: 0; border: 0; }
+  .api-table td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  .api-table select { width: 100%; }
+  .path-input { flex-wrap: wrap; }
+  .path-input .muted { overflow-wrap: anywhere; }
+  .path-input input { flex: 1 1 160px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .nav nav a { width: 40px; min-width: 36px; padding: 0; }
+  .credit { gap: 6px; padding: 0 8px; }
+  .credit-links a { width: 30px; }
+  .simnote, .insight-row, .card p, .lab-side .prose, .option-why, .hints ol, .embedded-head p, .privacy-list, .method-list { font-size: 0.94rem; }
+  .lab-nav > .grow { display: none; }
+  .lab-title { flex: 1; }
+  .lab-title b { white-space: normal; }
+  .steps { order: 9; flex-basis: 100%; }
+  .lab-doc { padding: 22px 16px; border-radius: 16px; }
+  .embedded-sim { padding: 14px; margin-top: 32px; }
+  .embedded-head { flex-wrap: wrap; }
+  .embedded-head .grow { flex-basis: calc(100% - 52px); }
+  .sim-view { padding: 12px; }
+  .simstats { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .captable th, .captable td { padding: 9px 8px; }
+  .hero-node { min-width: 48px; padding: 6px 3px; }
+}

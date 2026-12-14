@@ -440,7 +440,12 @@ function DesignStepView({
       </footer>
     </div>
   );
-  return <Workspace left={sidebar} trafficLocked palette={step.palette} leftLabel="instructions" />;
+  return (
+    <>
+      <kr-desktop-only what="This build step" back-href="#/labs" back-label="Back to the labs" />
+      <Workspace left={sidebar} trafficLocked palette={step.palette} leftLabel="instructions" />
+    </>
+  );
 }
 
 function describe(c: DesignStep["test"]["constraints"][number]): string {
@@ -483,7 +488,7 @@ function SimStepView({ lab, stepIdx, step, passed, onPass, onNext }: { lab: Lab;
             <h2>{step.title}</h2>
           </div>
           <Markdown>{step.body}</Markdown>
-          <p className="hint">The simulation re-runs every time you change a setting. Meet every goal on the right to pass.</p>
+          <p className="hint">The simulation re-runs every time you change a setting. Meet every goal to pass.</p>
           <Hints hints={step.hints.slice(0, hints)} total={step.hints.length} reveal={() => setHints(hints + 1)}>
             {hints >= step.hints.length && (
               <button className="btn small warn" onClick={() => { setInitial({ ...(step.params ?? {}), ...step.solution }); setVersion((v) => v + 1); }}>

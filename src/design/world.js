@@ -46,6 +46,7 @@ p { margin: 0; }
 .kbtn:hover { background: var(--panel-3, #302e5a); }
 .kbtn:active { transform: translateY(var(--lip, 3px)); box-shadow: 0 0 0 var(--line-2, #3d3b6c); }
 .kbtn:focus-visible { box-shadow: 0 var(--lip, 3px) 0 var(--line-2, #3d3b6c), var(--ring, 0 0 0 3px #9d8cff59); border-radius: var(--r-sm, 10px); }
+@media (pointer: coarse) { .kbtn { min-height: 44px; } }
 .kbtn.primary { background: var(--accent, #9d8cff); border-color: var(--accent, #9d8cff); color: var(--on-accent, #14112e); box-shadow: 0 var(--lip, 3px) 0 var(--accent-deep, #6a58d6); }
 .kbtn.primary:hover { background: var(--accent-strong, #b9acff); }
 .kbtn.primary:active { box-shadow: 0 0 0 var(--accent-deep, #6a58d6); }
@@ -117,6 +118,8 @@ const BUBBLE_CSS = `
 `;
 const GUIDE_CSS = `
 :host { display: block; }
+:host { container-type: inline-size; }
+@container (max-width: 460px) { .who svg { width: 44px; height: 44px; } .bubble { font-size: 0.86rem; padding: 9px 12px; } }
 :host([side="right"]) .g { flex-direction: row-reverse; }
 :host([side="right"]) .bubble { border-bottom-left-radius: var(--r-lg, 20px); border-bottom-right-radius: 6px; }
 :host([tone="good"]) .bubble { border-color: color-mix(in srgb, var(--good, #3ddc84) 45%, transparent); background: color-mix(in srgb, var(--good, #3ddc84) 7%, var(--panel, #1b1a3a)); }
@@ -455,6 +458,7 @@ const LANTERN_CSS = `
 .badge { min-width: 18px; height: 18px; padding: 0 5px; display: inline-grid; place-items: center; border-radius: 99px; background: var(--glow, #ffb938); color: var(--on-glow, #2a1c00); font-size: 0.7rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 :host([label="none"]) .label { display: none; }
 @media (max-width: 1180px) { .label { display: none; } }
+@media (pointer: coarse) { .btn { height: 40px; min-width: 40px; justify-content: center; } }
 .panel { position: fixed; inset: auto; margin: 0; padding: 0; width: min(420px, calc(100vw - 24px)); max-height: min(640px, calc(100vh - 76px)); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line-2, #3d3b6c); border-radius: var(--r-lg, 20px); background: var(--bg-2, #151430); color: var(--text, #f1eeff); box-shadow: var(--shadow-lg, 0 24px 60px #05041499); z-index: 1000; }
 .panel:not([popover]) { display: none; }
 .panel:not([popover]).open { display: block; }
@@ -610,8 +614,65 @@ class KrLantern extends Base {
   }
 }
 
+/* ---------- <kr-desktop-only> ---------- */
+const WIDE_CSS = `
+:host { display: contents; }
+dialog { box-sizing: border-box; width: min(430px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 20px; overflow: auto; border-radius: var(--r-lg, 20px); border: 1px solid var(--line-2, #3d3b6c); background: var(--panel, #1b1a3a); color: var(--text, #f1eeff); box-shadow: var(--shadow, 0 18px 50px rgba(0,0,0,.45)); font-family: var(--font, system-ui, sans-serif); }
+dialog::backdrop { background: color-mix(in srgb, var(--bg, #100f24) 90%, transparent); backdrop-filter: blur(6px); }
+h2 { margin: 12px 0 6px; font-family: var(--display, inherit); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0 0 16px; color: var(--text-2, #cbc6e8); font-size: 0.94rem; line-height: 1.55; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.row > * { flex: 1 1 150px; text-align: center; }
+a.kbtn { text-decoration: none; }
+`;
+/**
+ * A page section that needs a wide screen (a canvas, panes side by side). Below `min` pixels it opens a
+ * dialog that says so, with a way back and a way to carry on anyway. It never blocks a wide screen.
+ */
+class KrDesktopOnly extends Base {
+  constructor() {
+    super();
+    this.root = this.attachShadow({ mode: "open" });
+    adopt(this.root, BASE_CSS + WIDE_CSS);
+    this.check = this.check.bind(this);
+  }
+  connectedCallback() {
+    this.leaving = false;
+    this.mq = matchMedia(`(max-width: ${(Number(this.getAttribute("min")) || 900) - 1}px)`);
+    this.mq.addEventListener("change", this.check);
+    const what = this.getAttribute("what") || "This section";
+    const back = this.getAttribute("back-href");
+    paint(
+      this.root,
+      `<dialog aria-labelledby="t">${characterSvg("pip", { size: 64, mood: "think" })}<h2 id="t">${esc(what)} needs a bigger screen</h2>` +
+        `<p>It is built for a wide window and a mouse: panels side by side and things to drag. Open this page on a laptop or desktop. The lessons and simulations work fine on this screen.</p>` +
+        `<div class="row">${back ? `<a class="kbtn primary" href="${esc(back)}">${esc(this.getAttribute("back-label") || "Back to the lessons")}</a>` : ""}<button class="kbtn" type="button">Show it anyway</button></div></dialog>`,
+    );
+    const d = this.root.querySelector("dialog");
+    d.querySelector("button").addEventListener("click", () => d.close());
+    // closed by the learner (button or Esc) while the screen is still small: do not ask again this session
+    d.addEventListener("close", () => { if (!this.leaving && this.mq.matches) try { sessionStorage.setItem(this.key, "1"); } catch { /* private mode */ } });
+    this.check();
+  }
+  disconnectedCallback() {
+    this.leaving = true;
+    this.mq?.removeEventListener("change", this.check);
+    this.root.querySelector("dialog")?.close();
+  }
+  get key() { return `kr:wide:${location.pathname}:${this.getAttribute("what") || ""}`; }
+  check() {
+    const d = this.root.querySelector("dialog");
+    if (!d) return;
+    let dismissed = false;
+    try { dismissed = !!sessionStorage.getItem(this.key); } catch { /* private mode */ }
+    const want = this.mq.matches && !dismissed;
+    if (want && !d.open) d.showModal();
+    else if (!want && d.open) d.close();
+  }
+}
+
 if (typeof window !== "undefined" && window.customElements) {
-  for (const [tag, cls] of [["kr-character", KrCharacter], ["kr-guide", KrGuide], ["kr-world", KrWorld], ["kr-recall", KrRecall], ["kr-lantern", KrLantern]]) {
+  for (const [tag, cls] of [["kr-character", KrCharacter], ["kr-guide", KrGuide], ["kr-world", KrWorld], ["kr-recall", KrRecall], ["kr-lantern", KrLantern], ["kr-desktop-only", KrDesktopOnly]]) {
     if (!customElements.get(tag)) customElements.define(tag, cls);
   }
 }
